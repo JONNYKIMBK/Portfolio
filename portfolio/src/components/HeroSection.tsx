@@ -29,6 +29,16 @@ export function HeroSection({ lang, hero }: HeroSectionProps) {
           <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
           <span>{PROFILE.location}</span>
         </p>
+        <span aria-hidden="true" className="hidden text-border-strong sm:inline">
+          /
+        </span>
+        <p className="inline-flex items-center gap-1.5 font-medium text-foreground">
+          <span
+            aria-hidden="true"
+            className="h-1.5 w-1.5 rounded-full bg-accent"
+          />
+          <span>{hero.availability}</span>
+        </p>
       </div>
 
       <h1

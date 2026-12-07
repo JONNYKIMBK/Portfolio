@@ -73,6 +73,20 @@ export function ExperienceSection({ experience }: ExperienceSectionProps) {
                     {copy.summary}
                   </p>
 
+                  {copy.highlights && copy.highlights.length > 0 ? (
+                    <ul className="space-y-1.5 pt-1 text-sm leading-relaxed text-muted">
+                      {copy.highlights.map((highlight) => (
+                        <li key={highlight} className="flex items-start gap-2">
+                          <span
+                            aria-hidden="true"
+                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                          />
+                          <span>{highlight}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+
                   {milestone.tags.length > 0 ? (
                     <ul className="flex flex-wrap gap-1.5 pt-1">
                       {milestone.tags.map((tag) => (

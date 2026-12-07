@@ -10,10 +10,10 @@ export interface ContactChannel {
 }
 
 export const SKILL_CATEGORY_IDS = [
-  "frontend",
+  "frontendMobile",
   "backend",
-  "mobile",
   "dataTesting",
+  "cloudAi",
 ] as const;
 
 export type SkillCategoryId = (typeof SKILL_CATEGORY_IDS)[number];
@@ -24,10 +24,11 @@ export interface SkillGroup {
 }
 
 export const MILESTONE_IDS = [
-  "edtech-fullstack",
-  "systems-analysis",
+  "kimche",
+  "idoogroup",
   "henry-bootcamp",
-  "ecommerce-economics",
+  "ipesmi",
+  "electro-misiones",
 ] as const;
 
 export type MilestoneId = (typeof MILESTONE_IDS)[number];
@@ -48,6 +49,7 @@ export const HERO_CONTACT_IDS: readonly ContactChannelId[] = [
 export interface Profile {
   name: string;
   location: string;
+  currentCompany: string;
   avatarUrl: string;
   cvUrl: Record<Lang, string>;
   skillGroups: readonly SkillGroup[];
@@ -58,51 +60,73 @@ export interface Profile {
 
 const SKILL_GROUPS: readonly SkillGroup[] = [
   {
-    id: "frontend",
+    id: "frontendMobile",
     skills: [
-      "JavaScript",
       "TypeScript",
+      "JavaScript",
       "React",
       "Next.js",
+      "React Native",
       "Tailwind CSS",
-      "Redux",
-      "Vue",
-      "HTML5",
-      "CSS3",
+      "Apollo Client",
+      "Material UI",
+      "Recharts",
     ],
   },
   {
     id: "backend",
-    skills: ["Node.js", "Express.js", "GraphQL", "Python"],
-  },
-  {
-    id: "mobile",
-    skills: ["React Native"],
+    skills: ["Node.js", "GraphQL", "Express.js", "Python", "Django"],
   },
   {
     id: "dataTesting",
-    skills: ["PostgreSQL", "Sequelize", "Vitest", "Playwright"],
+    skills: [
+      "PostgreSQL",
+      "Sequelize",
+      "MongoDB",
+      "Playwright",
+      "Vitest",
+      "OpenTelemetry",
+    ],
+  },
+  {
+    id: "cloudAi",
+    skills: ["AWS", "Docker", "Git", "GitHub Actions", "Claude"],
   },
 ];
 
 const MILESTONES: readonly MilestoneMeta[] = [
   {
-    id: "edtech-fullstack",
+    id: "kimche",
     kind: "experience",
-    tags: ["React", "Node.js", "GraphQL", "React Native"],
+    tags: [
+      "TypeScript",
+      "React",
+      "React Native",
+      "Node.js",
+      "GraphQL",
+      "PostgreSQL",
+      "MongoDB",
+      "AWS",
+      "Docker",
+    ],
   },
   {
-    id: "systems-analysis",
-    kind: "education",
-    tags: [],
+    id: "idoogroup",
+    kind: "experience",
+    tags: ["JavaScript", "TypeScript", "React", "Node.js"],
   },
   {
     id: "henry-bootcamp",
     kind: "education",
-    tags: ["JavaScript", "React", "Node.js", "PostgreSQL"],
+    tags: ["JavaScript", "TypeScript", "React", "Node.js", "PostgreSQL"],
   },
   {
-    id: "ecommerce-economics",
+    id: "ipesmi",
+    kind: "education",
+    tags: [],
+  },
+  {
+    id: "electro-misiones",
     kind: "experience",
     tags: [],
   },
@@ -111,6 +135,7 @@ const MILESTONES: readonly MilestoneMeta[] = [
 export const PROFILE: Profile = {
   name: "Jonathan Kim",
   location: "Posadas, Misiones, Argentina",
+  currentCompany: "Kimche",
   avatarUrl: "/images/profile.jpg",
   cvUrl: {
     es: "https://drive.google.com/file/d/1yQyp-fHjKJSGt6QrYtERDz6HOYCBu5oa/view",
