@@ -2,10 +2,12 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { ContactSection } from "@/components/ContactSection";
 import { ExperienceSection } from "@/components/ExperienceSection";
+import { Footer } from "@/components/Footer";
 import { HeroSection } from "@/components/HeroSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { StackSection } from "@/components/StackSection";
-import { PROFILE } from "@/data/profile";
+import { getContactEmail, PROFILE } from "@/data/profile";
+import { PROJECTS } from "@/data/projects";
 import { getDictionary } from "@/i18n/dictionaries";
 import { SUPPORTED_LANGS } from "@/lib/preferences";
 
@@ -63,21 +65,66 @@ describe("portfolio sections SSR markup", () => {
     }
   );
 
-  it("renders Projects and Contact sections with safe external link attributes", () => {
-    const dict = getDictionary("es");
-    const projectsHtml = renderToStaticMarkup(
-      <ProjectsSection projects={dict.projects} />
-    );
-    const contactHtml = renderToStaticMarkup(
-      <ContactSection contact={dict.contact} />
-    );
+  it.each(SUPPORTED_LANGS)(
+    "renders Projects showcase with featured dollar-blue, earlier projects, and localized next/image alts in %s",
+    (lang) => {
+      const dict = getDictionary(lang);
+      const projectsHtml = renderToStaticMarkup(
+        <ProjectsSection projects={dict.projects} />
+      );
 
-    expect(projectsHtml).toContain('id="projects"');
-    expect(projectsHtml).toContain("Dollar-blue");
-    expect(projectsHtml).toContain('rel="noopener noreferrer"');
+      expect(projectsHtml).toContain('id="projects"');
+      expect(projectsHtml).toContain(dict.projects.featuredBadge);
+      expect(projectsHtml).toContain(dict.projects.featuredHeading);
+      expect(projectsHtml).toContain(dict.projects.previousHeading);
+      expect(projectsHtml).toContain('rel="noopener noreferrer"');
+      expect(projectsHtml).not.toContain("postimg.cc");
 
-    expect(contactHtml).toContain('id="contact"');
-    expect(contactHtml).toContain("WhatsApp");
-    expect(contactHtml).toContain("mailto:jonnykimbk@gmail.com");
-  });
+      for (const project of PROJECTS) {
+        expect(projectsHtml).toContain(escapeHtmlText(project.title));
+        expect(projectsHtml).toContain(
+          `alt="${escapeHtmlText(dict.projects.items[project.slug].imageAlt)}"`
+        );
+        expect(projectsHtml).toContain(encodeURIComponent(project.imageUrl));
+        expect(projectsHtml).toContain(`width="${project.imageWidth}"`);
+        expect(projectsHtml).toContain(`height="${project.imageHeight}"`);
+      }
+    }
+  );
+
+  it.each(SUPPORTED_LANGS)(
+    "renders Contact with direct email, accessible copy control, external channels, and Footer in %s",
+    (lang) => {
+      const dict = getDictionary(lang);
+      const email = getContactEmail();
+      const contactHtml = renderToStaticMarkup(
+        <ContactSection contact={dict.contact} />
+      );
+      const footerHtml = renderToStaticMarkup(
+        <Footer profileName={PROFILE.name} footer={dict.footer} />
+      );
+
+      expect(contactHtml).toContain('id="contact"');
+      expect(contactHtml).toContain(email);
+      expect(contactHtml).toContain(`href="mailto:${email}"`);
+      expect(contactHtml).toContain(dict.contact.copyEmailLabel);
+      expect(contactHtml).toContain(
+        `aria-label="${dict.contact.copyEmailAriaLabel}"`
+      );
+      expect(contactHtml).toContain('aria-live="polite"');
+      expect(contactHtml).toContain('role="status"');
+      expect(contactHtml).toContain("LinkedIn");
+      expect(contactHtml).toContain("GitHub");
+      expect(contactHtml).toContain("WhatsApp");
+
+      expect(footerHtml).toContain("<footer");
+      expect(footerHtml).toContain(PROFILE.name);
+      expect(footerHtml).toContain(dict.footer.builtWith);
+      expect(footerHtml).toContain(dict.footer.backToTop);
+      expect(footerHtml).toContain('href="#top"');
+      expect(footerHtml).toContain('aria-label="GitHub"');
+      expect(footerHtml).toContain('aria-label="LinkedIn"');
+      expect(footerHtml).toContain('rel="noopener noreferrer"');
+    }
+  );
 });

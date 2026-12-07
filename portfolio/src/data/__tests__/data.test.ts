@@ -1,5 +1,8 @@
+import { existsSync, statSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  getContactEmail,
   getHeroContacts,
   HERO_CONTACT_IDS,
   MILESTONE_IDS,
@@ -24,11 +27,21 @@ function isHttpsUrl(url: string): boolean {
   }
 }
 
+function assertLocalImageExists(imageUrl: string): void {
+  expect(imageUrl.startsWith("/images/")).toBe(true);
+  expect(imageUrl).not.toContain("postimg");
+
+  const assetPath = resolve(process.cwd(), "public", imageUrl.slice(1));
+  expect(existsSync(assetPath)).toBe(true);
+  expect(statSync(assetPath).size).toBeGreaterThan(0);
+}
+
 describe("profile data", () => {
-  it("contains valid identity, CV links per language, skills, and contact channels", () => {
+  it("contains valid identity, local avatar asset, CV links per language, skills, and contact channels", () => {
     expect(PROFILE.name.trim().length).toBeGreaterThan(0);
     expect(PROFILE.location.trim().length).toBeGreaterThan(0);
-    expect(isHttpsUrl(PROFILE.avatarUrl)).toBe(true);
+    assertLocalImageExists(PROFILE.avatarUrl);
+    expect(getContactEmail()).toBe("jonnykimbk@gmail.com");
 
     for (const lang of SUPPORTED_LANGS) {
       expect(isHttpsUrl(PROFILE.cvUrl[lang])).toBe(true);
@@ -102,14 +115,16 @@ describe("projects data", () => {
     ]);
   });
 
-  it("ensures every project has valid metadata, non-empty stack, and HTTPS links", () => {
+  it("ensures every project has valid metadata, non-empty stack, HTTPS links, and local image assets", () => {
     for (const project of PROJECTS) {
       expect(project.title.trim().length).toBeGreaterThan(0);
       expect(project.period.trim().length).toBeGreaterThan(0);
       expect(project.stack.length).toBeGreaterThan(0);
       expect(isHttpsUrl(project.deployUrl)).toBe(true);
       expect(isHttpsUrl(project.repoUrl)).toBe(true);
-      expect(isHttpsUrl(project.imageUrl)).toBe(true);
+      assertLocalImageExists(project.imageUrl);
+      expect(project.imageWidth).toBeGreaterThan(0);
+      expect(project.imageHeight).toBeGreaterThan(0);
       expect(getProjectBySlug(project.slug)).toEqual(project);
     }
   });
