@@ -28,6 +28,7 @@ export interface Dictionary {
     featuredBadge: string;
     featuredHeading: string;
     previousHeading: string;
+    updatedLabel: string;
     deployLabel: string;
     repoLabel: string;
     items: Record<ProjectSlug, { description: string }>;
@@ -76,12 +77,13 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       featuredBadge: "Destacado",
       featuredHeading: "Proyecto destacado",
       previousHeading: "Proyectos anteriores",
+      updatedLabel: "Actualizado",
       deployLabel: "Deploy",
       repoLabel: "GitHub",
       items: {
         "dollar-blue": {
           description:
-            "Aplicación creada en Next.js enfocada en el valor del dólar blue en Argentina. Obtiene los datos de la API externa Bluelytics con actualización diaria en días hábiles, muestra la cotización actual del dólar oficial y blue, incluye calculadora de conversión y un gráfico de línea con Google Charts para comparar valores en un rango de fechas.",
+            "Aplicación enfocada en la cotización del dólar oficial, blue y cripto en Argentina, creada originalmente en 05/2023 y modernizada en 12/2026 a Next.js 16 y React 19. Incluye calculadora de conversión, gráficos históricos por rango de fechas con Recharts, tarjetas compartibles/OG dinámicas, observabilidad con OpenTelemetry y cobertura de tests con Vitest y Playwright.",
         },
         "rick-and-morty": {
           description:
@@ -143,12 +145,13 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       featuredBadge: "Featured",
       featuredHeading: "Featured project",
       previousHeading: "Earlier projects",
+      updatedLabel: "Updated",
       deployLabel: "Live demo",
       repoLabel: "GitHub",
       items: {
         "dollar-blue": {
           description:
-            "Next.js application focused on the Argentine blue dollar exchange rate. Fetches daily business-day data from the Bluelytics API, displays official and blue rates, provides a currency conversion calculator, and renders a date-range comparison line chart with Google Charts.",
+            "Application focused on Argentine official, blue, and crypto dollar exchange rates, originally built in 05/2023 and modernized in 12/2026 to Next.js 16 and React 19. Features a conversion calculator, historical date-range charts with Recharts, dynamic OG/share cards, OpenTelemetry observability, and automated Vitest and Playwright test coverage.",
         },
         "rick-and-morty": {
           description:

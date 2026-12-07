@@ -58,6 +58,8 @@ describe("projects data", () => {
     const featured = PROJECTS.filter((project) => project.featured);
     expect(featured).toHaveLength(1);
     expect(getFeaturedProject().slug).toBe("dollar-blue");
+    expect(getFeaturedProject().period).toBe("05/2023");
+    expect(getFeaturedProject().updatedAt).toBe("12/2026");
 
     const previous = getPreviousProjects();
     expect(previous).toHaveLength(4);

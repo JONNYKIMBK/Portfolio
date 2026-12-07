@@ -12,6 +12,7 @@ export interface Project {
   slug: ProjectSlug;
   title: string;
   period: string;
+  updatedAt?: string;
   featured: boolean;
   stack: readonly string[];
   deployUrl: string;
@@ -24,14 +25,18 @@ export const PROJECTS: readonly Project[] = [
     slug: "dollar-blue",
     title: "Dollar-blue",
     period: "05/2023",
+    updatedAt: "12/2026",
     featured: true,
     stack: [
       "TypeScript",
-      "Next.js",
-      "Next.js API",
-      "React",
+      "Next.js 16",
+      "React 19",
+      "Recharts",
+      "Material UI",
+      "OpenTelemetry",
+      "Vitest",
+      "Playwright",
       "Bluelytics API",
-      "React Google Charts",
     ],
     deployUrl: "https://dollar-blue.vercel.app/",
     repoUrl: "https://github.com/JONNYKIMBK/dollar-blue",

@@ -108,6 +108,9 @@ export default async function HomePage() {
               </div>
               <span className="font-mono text-xs text-[var(--muted)]">
                 {featuredProject.period}
+                {featuredProject.updatedAt
+                  ? ` · ${dict.projects.updatedLabel} ${featuredProject.updatedAt}`
+                  : ""}
               </span>
             </div>
 
