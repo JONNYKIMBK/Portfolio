@@ -12,12 +12,13 @@ const OG_LOCALES: Record<Lang, string> = {
 };
 
 const OG_STACK_PRIORITY = [
+  "TypeScript",
   "React",
   "Next.js",
-  "TypeScript",
   "Node.js",
   "GraphQL",
-  "React Native",
+  "PostgreSQL",
+  "AWS",
 ] as const;
 
 export const OG_FEATURED_STACK: readonly string[] = OG_STACK_PRIORITY.filter(
@@ -36,6 +37,10 @@ export interface PersonJsonLd {
   email: string;
   homeLocation: {
     "@type": "Place";
+    name: string;
+  };
+  worksFor: {
+    "@type": "Organization";
     name: string;
   };
   sameAs: string[];
@@ -93,6 +98,10 @@ export function buildPersonJsonLd(lang: Lang): PersonJsonLd {
     homeLocation: {
       "@type": "Place",
       name: PROFILE.location,
+    },
+    worksFor: {
+      "@type": "Organization",
+      name: PROFILE.currentCompany,
     },
     sameAs,
     knowsAbout: [...PROFILE.technicalSkills],
