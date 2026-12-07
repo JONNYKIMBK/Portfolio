@@ -9,13 +9,19 @@ import { StackSection } from "@/components/StackSection";
 import { PROFILE } from "@/data/profile";
 import { getDictionary } from "@/i18n/dictionaries";
 import { readPreferencesFromCookies } from "@/lib/preferences";
+import { buildPersonJsonLd, serializeJsonLd } from "@/lib/seo";
 
 export default async function HomePage() {
   const { lang, theme } = readPreferencesFromCookies(await cookies());
   const dict = getDictionary(lang);
+  const personJsonLd = serializeJsonLd(buildPersonJsonLd(lang));
 
   return (
     <div className="flex min-h-screen flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: personJsonLd }}
+      />
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-accent-foreground focus:shadow-lg"
