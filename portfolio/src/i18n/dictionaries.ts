@@ -1,29 +1,65 @@
+import type {
+  MilestoneId,
+  MilestoneKind,
+  SkillCategoryId,
+} from "@/data/profile";
 import type { ProjectSlug } from "@/data/projects";
 import type { Lang } from "@/lib/preferences";
+
+export interface MilestoneCopy {
+  period: string;
+  title: string;
+  subtitle: string;
+  summary: string;
+}
 
 export interface Dictionary {
   meta: {
     title: string;
     description: string;
   };
+  skipToContent: string;
   nav: {
     ariaLabel: string;
-    summary: string;
+    homeAriaLabel: string;
+    experience: string;
+    stack: string;
     projects: string;
     contact: string;
+    openMenuLabel: string;
+    closeMenuLabel: string;
+  };
+  controls: {
+    languageGroupLabel: string;
+    switchToSpanish: string;
+    switchToEnglish: string;
+    switchToLightTheme: string;
+    switchToDarkTheme: string;
   };
   hero: {
     role: string;
+    valueProposition: string;
+    projectsCta: string;
     cvLabel: string;
+    quickLinksLabel: string;
   };
-  summary: {
+  experience: {
+    eyebrow: string;
     title: string;
-    paragraphs: readonly string[];
-    technicalSkillsTitle: string;
+    intro: string;
+    kindLabels: Record<MilestoneKind, string>;
+    milestones: Record<MilestoneId, MilestoneCopy>;
     softSkillsTitle: string;
     softSkills: readonly string[];
   };
+  stack: {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    categories: Record<SkillCategoryId, string>;
+  };
   projects: {
+    eyebrow: string;
     title: string;
     featuredBadge: string;
     featuredHeading: string;
@@ -34,7 +70,13 @@ export interface Dictionary {
     items: Record<ProjectSlug, { description: string }>;
   };
   contact: {
+    eyebrow: string;
     title: string;
+    description: string;
+  };
+  footer: {
+    backToTop: string;
+    builtWith: string;
   };
 }
 
@@ -45,34 +87,92 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       description:
         "Portfolio de Jonathan Kim, Desarrollador Web Full Stack especializado en React, Next.js, Node.js, GraphQL y React Native.",
     },
+    skipToContent: "Saltar al contenido principal",
     nav: {
       ariaLabel: "Navegación principal",
-      summary: "Resumen",
+      homeAriaLabel: "Jonathan Kim — Inicio",
+      experience: "Experiencia",
+      stack: "Stack",
       projects: "Proyectos",
       contact: "Contacto",
+      openMenuLabel: "Abrir menú de navegación",
+      closeMenuLabel: "Cerrar menú de navegación",
+    },
+    controls: {
+      languageGroupLabel: "Seleccionar idioma",
+      switchToSpanish: "Cambiar idioma a español",
+      switchToEnglish: "Cambiar idioma a inglés",
+      switchToLightTheme: "Cambiar a tema claro",
+      switchToDarkTheme: "Cambiar a tema oscuro",
     },
     hero: {
       role: "Desarrollador Web Full Stack",
-      cvLabel: "CV - Currículum",
+      valueProposition:
+        "Construyo plataformas web y mobile escalables centradas en el usuario con React, Next.js, Node.js, GraphQL y React Native, combinando calidad técnica y visión de producto.",
+      projectsCta: "Ver proyectos",
+      cvLabel: "CV (ES)",
+      quickLinksLabel: "Enlaces rápidos",
     },
-    summary: {
-      title: "Sobre mí",
-      paragraphs: [
-        "¡Hola! Soy Jonathan, Desarrollador Web Full Stack de Posadas, Misiones, Argentina.",
-        "Actualmente me desempeño como desarrollador web trabajando en plataformas educativas, creando soluciones escalables y centradas en la experiencia del usuario. Utilizo tecnologías como React, Node.js, GraphQL y React Native, con foco en calidad de código, rendimiento y diseño funcional.",
-        "Me formé a través de un bootcamp intensivo de más de 800 horas de programación, y continúo ampliando mis conocimientos técnicos estudiando Análisis de Sistemas.",
-        "Mi experiencia previa en e-commerce y formación en Ciencias Económicas me brindaron una visión integral del negocio, permitiéndome trabajar con foco en producto, equipo y usuarios.",
-        "Disfruto enfrentar nuevos desafíos, aprender continuamente y aportar valor real en cada proyecto en el que participo.",
-      ],
-      technicalSkillsTitle: "Habilidades técnicas",
-      softSkillsTitle: "Habilidades blandas",
+    experience: {
+      eyebrow: "Trayectoria",
+      title: "Experiencia y Formación",
+      intro:
+        "Desarrollo soluciones enfocadas en calidad de código, rendimiento y diseño funcional, integrando formación técnica continua con experiencia previa en negocio y e-commerce.",
+      kindLabels: {
+        experience: "Experiencia",
+        education: "Formación",
+      },
+      milestones: {
+        "edtech-fullstack": {
+          period: "Actualidad",
+          title: "Desarrollador Web Full Stack",
+          subtitle: "Plataformas educativas",
+          summary:
+            "Diseño y desarrollo de funcionalidades escalables centradas en la experiencia de usuario con React, Node.js, GraphQL y React Native, priorizando mantenibilidad, rendimiento y diseño funcional.",
+        },
+        "systems-analysis": {
+          period: "En curso",
+          title: "Análisis de Sistemas",
+          subtitle: "Formación superior",
+          summary:
+            "Profundización continua en fundamentos de ingeniería de software, modelado de datos y arquitectura de sistemas.",
+        },
+        "henry-bootcamp": {
+          period: "+800 horas",
+          title: "Bootcamp Full Stack",
+          subtitle: "Formación intensiva en programación",
+          summary:
+            "Entrenamiento práctico intensivo construyendo aplicaciones web de extremo a extremo con JavaScript, React, Redux, Node.js, Express y PostgreSQL.",
+        },
+        "ecommerce-economics": {
+          period: "Trayectoria previa",
+          title: "E-commerce y Ciencias Económicas",
+          subtitle: "Negocio y producto",
+          summary:
+            "Experiencia previa en comercio electrónico y formación en Ciencias Económicas que aportan una visión integral de negocio, producto, equipo y usuarios.",
+        },
+      },
+      softSkillsTitle: "Fortalezas de trabajo",
       softSkills: [
         "Gestión del tiempo",
         "Trabajo en equipo",
         "Adaptabilidad al cambio",
       ],
     },
+    stack: {
+      eyebrow: "Tecnologías",
+      title: "Stack técnico",
+      intro:
+        "Herramientas y lenguajes que utilizo en producción y proyectos personales.",
+      categories: {
+        frontend: "Frontend",
+        backend: "Backend",
+        mobile: "Mobile",
+        dataTesting: "Datos & Testing",
+      },
+    },
     projects: {
+      eyebrow: "Trabajo seleccionado",
       title: "Proyectos",
       featuredBadge: "Destacado",
       featuredHeading: "Proyecto destacado",
@@ -104,7 +204,14 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       },
     },
     contact: {
-      title: "Contacto",
+      eyebrow: "Contacto",
+      title: "Hablemos",
+      description:
+        "Si querés conversar sobre un proyecto, rol o colaboración, podés escribirme por cualquiera de estos canales.",
+    },
+    footer: {
+      backToTop: "Volver arriba",
+      builtWith: "Construido con Next.js y Tailwind CSS.",
     },
   },
   en: {
@@ -113,34 +220,92 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       description:
         "Portfolio of Jonathan Kim, Full Stack Web Developer focused on React, Next.js, Node.js, GraphQL, and React Native.",
     },
+    skipToContent: "Skip to main content",
     nav: {
       ariaLabel: "Primary navigation",
-      summary: "Resume",
+      homeAriaLabel: "Jonathan Kim — Home",
+      experience: "Experience",
+      stack: "Stack",
       projects: "Projects",
       contact: "Contact",
+      openMenuLabel: "Open navigation menu",
+      closeMenuLabel: "Close navigation menu",
+    },
+    controls: {
+      languageGroupLabel: "Select language",
+      switchToSpanish: "Switch language to Spanish",
+      switchToEnglish: "Switch language to English",
+      switchToLightTheme: "Switch to light theme",
+      switchToDarkTheme: "Switch to dark theme",
     },
     hero: {
       role: "Full Stack Web Developer",
-      cvLabel: "CV - Resume",
+      valueProposition:
+        "I build scalable, user-centered web and mobile platforms with React, Next.js, Node.js, GraphQL, and React Native, combining engineering quality with product thinking.",
+      projectsCta: "View projects",
+      cvLabel: "Resume (EN)",
+      quickLinksLabel: "Quick links",
     },
-    summary: {
-      title: "About",
-      paragraphs: [
-        "Hi! I'm Jonathan, a Full Stack Web Developer from Posadas, Misiones, Argentina.",
-        "I currently work as a web developer focused on building scalable and user-centered educational platforms. I use technologies like React, Node.js, GraphQL, and React Native, with an emphasis on code quality, performance, and functional design.",
-        "I was trained through an intensive bootcamp with over 800 hours of programming, and I'm continuing to expand my technical skills by studying Systems Analysis.",
-        "My previous experience in e-commerce and my background in Economics have given me a comprehensive view of business, allowing me to work with a strong focus on product, teamwork, and users.",
-        "I enjoy taking on new challenges, constantly learning, and bringing real value to every project I'm part of.",
-      ],
-      technicalSkillsTitle: "Technical skills",
-      softSkillsTitle: "Soft skills",
+    experience: {
+      eyebrow: "Background",
+      title: "Experience & Education",
+      intro:
+        "I build software focused on code quality, performance, and functional design, pairing ongoing technical studies with prior business and e-commerce experience.",
+      kindLabels: {
+        experience: "Experience",
+        education: "Education",
+      },
+      milestones: {
+        "edtech-fullstack": {
+          period: "Present",
+          title: "Full Stack Web Developer",
+          subtitle: "Educational platforms",
+          summary:
+            "Designing and shipping scalable, user-centered web and mobile features with React, Node.js, GraphQL, and React Native, emphasizing maintainability, performance, and functional design.",
+        },
+        "systems-analysis": {
+          period: "In progress",
+          title: "Systems Analysis",
+          subtitle: "Higher education",
+          summary:
+            "Continuously strengthening software engineering fundamentals, data modeling, and systems architecture.",
+        },
+        "henry-bootcamp": {
+          period: "800+ hours",
+          title: "Full Stack Bootcamp",
+          subtitle: "Intensive programming training",
+          summary:
+            "Hands-on intensive training building end-to-end web applications with JavaScript, React, Redux, Node.js, Express, and PostgreSQL.",
+        },
+        "ecommerce-economics": {
+          period: "Prior background",
+          title: "E-commerce & Economics",
+          subtitle: "Business & product",
+          summary:
+            "Prior e-commerce experience and Economics background providing a holistic business perspective focused on product, teamwork, and users.",
+        },
+      },
+      softSkillsTitle: "Working strengths",
       softSkills: [
         "Time management",
         "Teamwork",
         "Adaptability to change",
       ],
     },
+    stack: {
+      eyebrow: "Technologies",
+      title: "Technical Stack",
+      intro:
+        "Core languages and tools I use in production and personal projects.",
+      categories: {
+        frontend: "Frontend",
+        backend: "Backend",
+        mobile: "Mobile",
+        dataTesting: "Data & Testing",
+      },
+    },
     projects: {
+      eyebrow: "Selected work",
       title: "Projects",
       featuredBadge: "Featured",
       featuredHeading: "Featured project",
@@ -172,7 +337,14 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       },
     },
     contact: {
-      title: "Contact",
+      eyebrow: "Contact",
+      title: "Get in Touch",
+      description:
+        "If you'd like to discuss a project, role, or collaboration, feel free to reach out through any of these channels.",
+    },
+    footer: {
+      backToTop: "Back to top",
+      builtWith: "Built with Next.js and Tailwind CSS.",
     },
   },
 };

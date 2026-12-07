@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { PROFILE } from "@/data/profile";
+import {
+  getHeroContacts,
+  HERO_CONTACT_IDS,
+  MILESTONE_IDS,
+  PROFILE,
+  SKILL_CATEGORY_IDS,
+} from "@/data/profile";
 import {
   getFeaturedProject,
   getPreviousProjects,
@@ -44,6 +50,31 @@ describe("profile data", () => {
         : channel.href.startsWith("mailto:");
       expect(validHref).toBe(true);
     }
+  });
+
+  it("groups technical skills into all expected categories without duplicates", () => {
+    const categoryIds = PROFILE.skillGroups.map((group) => group.id);
+    expect(categoryIds).toEqual([...SKILL_CATEGORY_IDS]);
+
+    const flattened = PROFILE.skillGroups.flatMap((group) => group.skills);
+    expect(new Set(flattened).size).toBe(flattened.length);
+    expect(PROFILE.technicalSkills).toEqual(flattened);
+
+    for (const group of PROFILE.skillGroups) {
+      expect(group.skills.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("exposes structured milestones and hero quick links in deterministic order", () => {
+    expect(PROFILE.milestones.map((m) => m.id)).toEqual([...MILESTONE_IDS]);
+
+    for (const milestone of PROFILE.milestones) {
+      expect(["experience", "education"]).toContain(milestone.kind);
+    }
+
+    expect(getHeroContacts().map((channel) => channel.id)).toEqual([
+      ...HERO_CONTACT_IDS,
+    ]);
   });
 });
 

@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
+  applyClientLang,
+  applyClientTheme,
   buildLangCookie,
   buildPreferenceCookie,
   buildThemeCookie,
@@ -14,6 +16,7 @@ import {
   PREFERENCE_COOKIES,
   readPreferencesFromCookieHeader,
   readPreferencesFromCookies,
+  THEME_SURFACE_COLORS,
   writeClientPreferenceCookie,
 } from "@/lib/preferences";
 
@@ -126,6 +129,33 @@ describe("preferences helpers", () => {
     writeClientPreferenceCookie(PREFERENCE_COOKIES.theme, "light");
     expect(mockDocument.cookie).toBe(
       `${PREFERENCE_COOKIES.theme}=light; Path=/; Max-Age=${PREFERENCE_COOKIE_MAX_AGE}; SameSite=Lax; Secure`
+    );
+  });
+
+  it("applies language and theme updates to document attributes, meta theme-color, and cookies", () => {
+    const setAttribute = vi.fn();
+    const mockDocument = {
+      cookie: "",
+      documentElement: {
+        lang: "es",
+        dataset: { theme: "dark" } as Record<string, string>,
+      },
+      querySelector: vi.fn(() => ({ setAttribute })),
+    };
+
+    vi.stubGlobal("document", mockDocument);
+    vi.stubGlobal("window", { location: { protocol: "http:" } });
+
+    applyClientLang("en");
+    expect(mockDocument.documentElement.lang).toBe("en");
+    expect(mockDocument.cookie).toContain(`${PREFERENCE_COOKIES.lang}=en`);
+
+    applyClientTheme("light");
+    expect(mockDocument.documentElement.dataset.theme).toBe("light");
+    expect(mockDocument.cookie).toContain(`${PREFERENCE_COOKIES.theme}=light`);
+    expect(setAttribute).toHaveBeenCalledWith(
+      "content",
+      THEME_SURFACE_COLORS.light
     );
   });
 });

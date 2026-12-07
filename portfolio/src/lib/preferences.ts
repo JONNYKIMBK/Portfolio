@@ -151,6 +151,11 @@ export function buildThemeCookie(theme: Theme, options: CookieBuildOptions = {})
   return buildPreferenceCookie(PREFERENCE_COOKIES.theme, theme, options);
 }
 
+export const THEME_SURFACE_COLORS: Record<Theme, string> = {
+  dark: "#090d16",
+  light: "#f8fafc",
+};
+
 export function writeClientPreferenceCookie(
   name: PreferenceCookieName,
   value: Lang | Theme
@@ -161,4 +166,27 @@ export function writeClientPreferenceCookie(
 
   const secure = typeof window !== "undefined" && window.location.protocol === "https:";
   document.cookie = buildPreferenceCookie(name, value, { secure });
+}
+
+export function applyClientLang(lang: Lang): void {
+  writeClientPreferenceCookie(PREFERENCE_COOKIES.lang, lang);
+  if (typeof document !== "undefined" && document.documentElement) {
+    document.documentElement.lang = lang;
+  }
+}
+
+export function applyClientTheme(theme: Theme): void {
+  writeClientPreferenceCookie(PREFERENCE_COOKIES.theme, theme);
+  if (typeof document === "undefined") {
+    return;
+  }
+
+  if (document.documentElement) {
+    document.documentElement.dataset.theme = theme;
+  }
+
+  const themeColorMeta = document.querySelector?.('meta[name="theme-color"]');
+  if (themeColorMeta) {
+    themeColorMeta.setAttribute("content", THEME_SURFACE_COLORS[theme]);
+  }
 }
