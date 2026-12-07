@@ -18,6 +18,8 @@ export interface Project {
   deployUrl: string;
   repoUrl: string;
   imageUrl: string;
+  imageWidth: number;
+  imageHeight: number;
 }
 
 export const PROJECTS: readonly Project[] = [
@@ -31,16 +33,18 @@ export const PROJECTS: readonly Project[] = [
       "TypeScript",
       "Next.js 16",
       "React 19",
+      "PPR",
       "Recharts",
-      "Material UI",
-      "OpenTelemetry",
+      "Dynamic OG",
       "Vitest",
       "Playwright",
-      "Bluelytics API",
+      "CI",
     ],
     deployUrl: "https://dollar-blue.vercel.app/",
     repoUrl: "https://github.com/JONNYKIMBK/dollar-blue",
-    imageUrl: "https://i.postimg.cc/DzTdXWzv/dollar.webp",
+    imageUrl: "/images/dollar-blue.png",
+    imageWidth: 1008,
+    imageHeight: 640,
   },
   {
     slug: "rick-and-morty",
@@ -50,7 +54,9 @@ export const PROJECTS: readonly Project[] = [
     stack: ["React", "Vite", "GraphQL", "Apollo"],
     deployUrl: "https://rick-morty-jonnykims-projects.vercel.app/",
     repoUrl: "https://github.com/JONNYKIMBK/rick-morty",
-    imageUrl: "https://i.postimg.cc/4d1YkQ2d/Screenshot-2024-04-12-215246.png",
+    imageUrl: "/images/rick-and-morty.png",
+    imageWidth: 1280,
+    imageHeight: 638,
   },
   {
     slug: "quiz",
@@ -60,7 +66,9 @@ export const PROJECTS: readonly Project[] = [
     stack: ["Next.js", "Tailwind CSS", "Open Trivia Database API"],
     deployUrl: "https://quiz-jonnykim.vercel.app/",
     repoUrl: "https://github.com/JONNYKIMBK/quiz/tree/main/quiz-app",
-    imageUrl: "https://i.postimg.cc/65h0cLNq/quiz.webp",
+    imageUrl: "/images/quiz.webp",
+    imageWidth: 965,
+    imageHeight: 800,
   },
   {
     slug: "devs-learning",
@@ -82,7 +90,9 @@ export const PROJECTS: readonly Project[] = [
     ],
     deployUrl: "https://devs-learning-5hal.vercel.app/",
     repoUrl: "https://github.com/Jonatan-R-Villalva/Devs-Learning",
-    imageUrl: "https://i.postimg.cc/Px8XnqmD/devs.webp",
+    imageUrl: "/images/devs-learning.webp",
+    imageWidth: 1280,
+    imageHeight: 693,
   },
   {
     slug: "pokedex",
@@ -99,7 +109,9 @@ export const PROJECTS: readonly Project[] = [
     ],
     deployUrl: "https://pi-pokemon-jonnykim.vercel.app/",
     repoUrl: "https://github.com/JONNYKIMBK/PI_Pokemon",
-    imageUrl: "https://i.postimg.cc/dtZ8NRkQ/pokemon.webp",
+    imageUrl: "/images/pokedex.webp",
+    imageWidth: 800,
+    imageHeight: 375,
   },
 ];
 
