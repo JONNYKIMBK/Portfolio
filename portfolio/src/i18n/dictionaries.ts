@@ -67,12 +67,19 @@ export interface Dictionary {
     updatedLabel: string;
     deployLabel: string;
     repoLabel: string;
-    items: Record<ProjectSlug, { description: string }>;
+    items: Record<ProjectSlug, { description: string; imageAlt: string }>;
   };
   contact: {
     eyebrow: string;
     title: string;
     description: string;
+    emailLabel: string;
+    copyEmailLabel: string;
+    copyEmailAriaLabel: string;
+    emailCopiedLabel: string;
+    emailCopiedAnnouncement: string;
+    emailCopyErrorAnnouncement: string;
+    sendEmailLabel: string;
   };
   footer: {
     backToTop: string;
@@ -183,23 +190,33 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       items: {
         "dollar-blue": {
           description:
-            "Aplicación enfocada en la cotización del dólar oficial, blue y cripto en Argentina, creada originalmente en 05/2023 y modernizada en 12/2026 a Next.js 16 y React 19. Incluye calculadora de conversión, gráficos históricos por rango de fechas con Recharts, tarjetas compartibles/OG dinámicas, observabilidad con OpenTelemetry y cobertura de tests con Vitest y Playwright.",
+            "Monitor en tiempo real de las cotizaciones del dólar en Argentina (Oficial, Blue, Cripto con comparador de exchanges, MEP, CCL y Tarjeta), creado en 05/2023 y renovado en 12/2026 con Next.js 16, React 19 y PPR. Integra múltiples fuentes en tiempo real, calculadora bidireccional, gráficos históricos con Recharts, tarjetas OG dinámicas compartibles y CI con Vitest y Playwright.",
+          imageAlt:
+            "Captura de pantalla de Dollar-blue mostrando el conversor de divisas, tarjetas de cotización Oficial, Blue, Cripto, MEP, CCL y Tarjeta con sparklines, y comparador de exchanges cripto.",
         },
         "rick-and-morty": {
           description:
             "Aplicación web creada para un challenge técnico que permite buscar y visualizar información sobre personajes de Rick and Morty consumiendo la API oficial con GraphQL y Apollo sobre React con Vite.",
+          imageAlt:
+            "Captura de pantalla de la aplicación Rick & Morty mostrando el buscador y la grilla de tarjetas de personajes.",
         },
         quiz: {
           description:
             "Juego de preguntas con respuesta múltiple alimentado por la API de Open Trivia Database. Obtiene 30 preguntas aleatorias de distintas temáticas y dificultades, suma un punto por respuesta correcta y reinicia con un nuevo set al perder.",
+          imageAlt:
+            "Captura de pantalla del juego de trivia Quiz con una pregunta de opción múltiple y el contador de puntaje.",
         },
         "devs-learning": {
           description:
             "Plataforma de e-learning donde los usuarios pueden explorar cursos, filtrar y buscar contenido, agregar cursos al carrito y completar la compra con autenticación por formulario o Google (Firebase) y pagos mediante MercadoPago. Incluye panel de administración para gestionar cursos, usuarios y ventas.",
+          imageAlt:
+            "Captura de pantalla de la plataforma de cursos Devs Learning mostrando el catálogo y navegación principal.",
         },
         pokedex: {
           description:
             "Proyecto individual del bootcamp de Henry que combina Pokémon de una API externa con registros creados en una base de datos propia en PostgreSQL con Sequelize, backend en Node.js y Express, y frontend en React con Redux.",
+          imageAlt:
+            "Captura de pantalla de la aplicación Pokedex mostrando el listado y filtros de Pokémon.",
         },
       },
     },
@@ -207,7 +224,15 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       eyebrow: "Contacto",
       title: "Hablemos",
       description:
-        "Si querés conversar sobre un proyecto, rol o colaboración, podés escribirme por cualquiera de estos canales.",
+        "Si querés conversar sobre un proyecto, rol o colaboración, podés copiar mi correo o escribirme por cualquiera de estos canales.",
+      emailLabel: "Correo directo",
+      copyEmailLabel: "Copiar email",
+      copyEmailAriaLabel: "Copiar dirección de email al portapapeles",
+      emailCopiedLabel: "Copiado",
+      emailCopiedAnnouncement: "Dirección de email copiada al portapapeles.",
+      emailCopyErrorAnnouncement:
+        "No se pudo copiar el email automáticamente. Podés seleccionarlo y copiarlo manualmente.",
+      sendEmailLabel: "Enviar correo",
     },
     footer: {
       backToTop: "Volver arriba",
@@ -316,23 +341,33 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       items: {
         "dollar-blue": {
           description:
-            "Application focused on Argentine official, blue, and crypto dollar exchange rates, originally built in 05/2023 and modernized in 12/2026 to Next.js 16 and React 19. Features a conversion calculator, historical date-range charts with Recharts, dynamic OG/share cards, OpenTelemetry observability, and automated Vitest and Playwright test coverage.",
+            "Real-time tracker for Argentine dollar exchange rates (Official, Blue, Crypto with exchange comparator, MEP, CCL, and Card), originally built in 05/2023 and modernized in 12/2026 with Next.js 16, React 19, and PPR. Aggregates multiple live sources with a two-way converter, Recharts historical charts, shareable dynamic OG cards, and CI backed by Vitest and Playwright.",
+          imageAlt:
+            "Screenshot of Dollar-blue showing the currency converter, Official, Blue, Crypto, MEP, CCL, and Card rate cards with sparklines, and crypto exchange comparator.",
         },
         "rick-and-morty": {
           description:
             "Web application built for a technical challenge allowing users to search and inspect Rick and Morty characters via the official GraphQL API using React, Vite, and Apollo.",
+          imageAlt:
+            "Screenshot of the Rick & Morty web app showing the character search bar and character cards grid.",
         },
         quiz: {
           description:
             "Multiple-choice trivia game powered by the Open Trivia Database API. Fetches 30 random questions across topics and difficulties, awards a point per correct answer, and resets with a fresh set on a wrong answer.",
+          imageAlt:
+            "Screenshot of the Quiz trivia game displaying a multiple-choice question and score counter.",
         },
         "devs-learning": {
           description:
             "E-learning platform where visitors browse, search, and filter courses, add them to a cart, and check out using email or Google (Firebase) authentication and MercadoPago payments. Includes an admin dashboard to manage courses, users, and sales.",
+          imageAlt:
+            "Screenshot of the Devs Learning e-learning platform showing the course catalog and main navigation.",
         },
         pokedex: {
           description:
             "Individual project for Henry's bootcamp combining Pokémon from an external API with custom records stored in PostgreSQL via Sequelize, a Node.js and Express backend, and a React + Redux frontend.",
+          imageAlt:
+            "Screenshot of the Pokedex web application showing the Pokémon catalog and filters.",
         },
       },
     },
@@ -340,7 +375,15 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       eyebrow: "Contact",
       title: "Get in Touch",
       description:
-        "If you'd like to discuss a project, role, or collaboration, feel free to reach out through any of these channels.",
+        "If you'd like to discuss a project, role, or collaboration, you can copy my email or reach out through any of these channels.",
+      emailLabel: "Direct email",
+      copyEmailLabel: "Copy email",
+      copyEmailAriaLabel: "Copy email address to clipboard",
+      emailCopiedLabel: "Copied",
+      emailCopiedAnnouncement: "Email address copied to clipboard.",
+      emailCopyErrorAnnouncement:
+        "Could not copy the email automatically. You can select and copy it manually.",
+      sendEmailLabel: "Send email",
     },
     footer: {
       backToTop: "Back to top",
