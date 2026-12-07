@@ -85,6 +85,20 @@ export interface Dictionary {
     backToTop: string;
     builtWith: string;
   };
+  notFound: {
+    code: string;
+    eyebrow: string;
+    title: string;
+    description: string;
+    backHomeLabel: string;
+  };
+  error: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    retryLabel: string;
+    backHomeLabel: string;
+  };
 }
 
 export const DICTIONARIES: Record<Lang, Dictionary> = {
@@ -238,6 +252,22 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       backToTop: "Volver arriba",
       builtWith: "Construido con Next.js y Tailwind CSS.",
     },
+    notFound: {
+      code: "404",
+      eyebrow: "Error 404",
+      title: "No encontramos esta página",
+      description:
+        "La dirección que buscaste no existe o cambió de ubicación. Podés volver al inicio del portfolio.",
+      backHomeLabel: "Volver al inicio",
+    },
+    error: {
+      eyebrow: "Error inesperado",
+      title: "Algo salió mal",
+      description:
+        "Ocurrió un problema al cargar esta vista. Podés reintentar o volver al inicio.",
+      retryLabel: "Reintentar",
+      backHomeLabel: "Volver al inicio",
+    },
   },
   en: {
     meta: {
@@ -388,6 +418,22 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     footer: {
       backToTop: "Back to top",
       builtWith: "Built with Next.js and Tailwind CSS.",
+    },
+    notFound: {
+      code: "404",
+      eyebrow: "Error 404",
+      title: "Page not found",
+      description:
+        "The address you requested does not exist or has moved. You can return to the portfolio home page.",
+      backHomeLabel: "Back to home",
+    },
+    error: {
+      eyebrow: "Unexpected error",
+      title: "Something went wrong",
+      description:
+        "A problem occurred while rendering this view. You can try again or return to the home page.",
+      retryLabel: "Try again",
+      backHomeLabel: "Back to home",
     },
   },
 };

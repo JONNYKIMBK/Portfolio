@@ -2,11 +2,11 @@ import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { cookies } from "next/headers";
 import { Analytics } from "@vercel/analytics/next";
-import { getDictionary } from "@/i18n/dictionaries";
 import {
   readPreferencesFromCookies,
   THEME_SURFACE_COLORS,
 } from "@/lib/preferences";
+import { buildSiteMetadata } from "@/lib/seo";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -23,12 +23,7 @@ const jetBrainsMono = JetBrains_Mono({
 
 export async function generateMetadata(): Promise<Metadata> {
   const { lang } = readPreferencesFromCookies(await cookies());
-  const dict = getDictionary(lang);
-
-  return {
-    title: dict.meta.title,
-    description: dict.meta.description,
-  };
+  return buildSiteMetadata(lang);
 }
 
 export async function generateViewport(): Promise<Viewport> {
