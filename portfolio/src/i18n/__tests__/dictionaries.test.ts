@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { MILESTONE_IDS, SKILL_CATEGORY_IDS } from "@/data/profile";
 import { PROJECT_SLUGS } from "@/data/projects";
 import { DICTIONARIES, getDictionary } from "@/i18n/dictionaries";
 import { SUPPORTED_LANGS } from "@/lib/preferences";
@@ -57,12 +58,23 @@ describe("i18n dictionaries", () => {
       }
     }
 
-    expect(DICTIONARIES.es.summary.paragraphs.length).toBe(
-      DICTIONARIES.en.summary.paragraphs.length
+    expect(DICTIONARIES.es.experience.softSkills.length).toBe(
+      DICTIONARIES.en.experience.softSkills.length
     );
-    expect(DICTIONARIES.es.summary.softSkills.length).toBe(
-      DICTIONARIES.en.summary.softSkills.length
-    );
+  });
+
+  it("covers every milestone and stack category in both locales without orphan entries", () => {
+    const expectedMilestones = [...MILESTONE_IDS].sort();
+    const expectedCategories = [...SKILL_CATEGORY_IDS].sort();
+
+    for (const lang of SUPPORTED_LANGS) {
+      expect(
+        Object.keys(DICTIONARIES[lang].experience.milestones).sort()
+      ).toEqual(expectedMilestones);
+      expect(Object.keys(DICTIONARIES[lang].stack.categories).sort()).toEqual(
+        expectedCategories
+      );
+    }
   });
 
   it("covers every project slug in both locales without orphan entries", () => {
