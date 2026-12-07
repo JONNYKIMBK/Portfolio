@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
-import { ArrowUp } from "lucide-react";
 import { ContactSection } from "@/components/ContactSection";
 import { ExperienceSection } from "@/components/ExperienceSection";
+import { Footer } from "@/components/Footer";
 import { HeroSection } from "@/components/HeroSection";
 import { Navbar } from "@/components/Navbar";
 import { ProjectsSection } from "@/components/ProjectsSection";
@@ -43,27 +43,7 @@ export default async function HomePage() {
         <ContactSection contact={dict.contact} />
       </main>
 
-      <footer className="border-t border-border">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-4 py-8 text-xs text-muted sm:px-6">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span translate="no" className="font-medium text-foreground">
-              {PROFILE.name}
-            </span>
-            <span aria-hidden="true" className="text-border-strong">
-              ·
-            </span>
-            <span>{dict.footer.builtWith}</span>
-          </div>
-
-          <a
-            href="#top"
-            className="inline-flex items-center gap-1.5 font-medium text-muted transition-colors hover:text-foreground"
-          >
-            <span>{dict.footer.backToTop}</span>
-            <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
-        </div>
-      </footer>
+      <Footer profileName={PROFILE.name} footer={dict.footer} />
     </div>
   );
 }

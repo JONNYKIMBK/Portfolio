@@ -88,6 +88,9 @@ describe("i18n dictionaries", () => {
         expect(
           DICTIONARIES[lang].projects.items[slug].description.trim().length
         ).toBeGreaterThan(0);
+        expect(
+          DICTIONARIES[lang].projects.items[slug].imageAlt.trim().length
+        ).toBeGreaterThan(0);
       }
     }
   });

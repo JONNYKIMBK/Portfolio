@@ -111,7 +111,7 @@ const MILESTONES: readonly MilestoneMeta[] = [
 export const PROFILE: Profile = {
   name: "Jonathan Kim",
   location: "Posadas, Misiones, Argentina",
-  avatarUrl: "https://i.postimg.cc/prRFT8Hn/Perfil.jpg",
+  avatarUrl: "/images/profile.jpg",
   cvUrl: {
     es: "https://drive.google.com/file/d/1yQyp-fHjKJSGt6QrYtERDz6HOYCBu5oa/view",
     en: "https://drive.google.com/file/d/1xcha0U4QZyzAgTMpXHeB8jlUM0KZVk2j/view",
@@ -155,4 +155,12 @@ export function getHeroContacts(): readonly ContactChannel[] {
     }
     return channel;
   });
+}
+
+export function getContactEmail(): string {
+  const emailChannel = PROFILE.contacts.find((item) => item.id === "email");
+  if (!emailChannel || !emailChannel.href.startsWith("mailto:")) {
+    throw new Error("Missing email contact channel");
+  }
+  return emailChannel.href.slice("mailto:".length);
 }
