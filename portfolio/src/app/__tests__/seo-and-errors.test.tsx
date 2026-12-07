@@ -103,11 +103,17 @@ describe("SEO routes and metadata", () => {
         "@type": "Place",
         name: PROFILE.location,
       });
+      expect(jsonLd.worksFor).toEqual({
+        "@type": "Organization",
+        name: PROFILE.currentCompany,
+      });
       expect(jsonLd.sameAs).toEqual([
         "https://www.linkedin.com/in/jonathan-kim-bk/",
         "https://github.com/JONNYKIMBK",
       ]);
       expect(jsonLd.knowsAbout).toEqual(PROFILE.technicalSkills);
+      expect(jsonLd.knowsAbout).not.toContain("Redux");
+      expect(jsonLd.knowsAbout).not.toContain("Vue");
     }
   );
 
