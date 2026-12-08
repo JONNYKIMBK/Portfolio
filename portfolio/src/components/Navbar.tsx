@@ -65,12 +65,12 @@ export function Navbar({
         <a
           href="#top"
           title={nav.homeAriaLabel}
-          className="inline-flex min-w-0 items-center gap-2.5 text-sm font-semibold tracking-tight text-foreground transition-colors hover:text-accent"
+          className="group inline-flex min-w-0 items-center gap-2.5 text-sm font-semibold tracking-tight text-foreground transition-colors duration-200 hover:text-accent"
         >
           <span
             aria-hidden="true"
             translate="no"
-            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-border bg-surface-elevated font-mono text-xs font-semibold text-accent"
+            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-border bg-surface-elevated font-mono text-xs font-semibold text-accent transition-colors duration-200 group-hover:border-accent/60"
           >
             JK
           </span>

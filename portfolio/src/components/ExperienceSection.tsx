@@ -36,10 +36,19 @@ export function ExperienceSection({ experience }: ExperienceSectionProps) {
           return (
             <li
               key={milestone.id}
-              className="rounded-xl border border-border bg-surface-elevated p-5 transition-colors hover:border-border-strong sm:p-6"
+              className="rounded-xl border border-border bg-surface-elevated p-5 transition-[border-color,box-shadow] duration-200 ease-out hover:border-border-strong hover:shadow-sm sm:p-6"
             >
-              <div className="grid gap-4 md:grid-cols-[12.5rem_1fr] md:gap-6">
-                <div className="flex flex-wrap items-center gap-2.5 md:flex-col md:items-start md:gap-2">
+              <div className="flex flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+                <div className="min-w-0">
+                  <h3 className="text-base font-semibold tracking-tight text-foreground sm:text-lg">
+                    {copy.title}
+                  </h3>
+                  <p className="mt-0.5 text-sm font-medium text-accent">
+                    {copy.subtitle}
+                  </p>
+                </div>
+
+                <div className="flex shrink-0 flex-wrap items-center gap-2 sm:justify-end sm:pt-0.5">
                   <span className="font-mono text-xs font-medium tabular-nums text-muted">
                     {copy.period}
                   </span>
@@ -58,49 +67,40 @@ export function ExperienceSection({ experience }: ExperienceSectionProps) {
                     <span>{experience.kindLabels[milestone.kind]}</span>
                   </span>
                 </div>
+              </div>
 
-                <div className="min-w-0 space-y-2">
-                  <div>
-                    <h3 className="text-base font-semibold tracking-tight text-foreground sm:text-lg">
-                      {copy.title}
-                    </h3>
-                    <p className="text-sm font-medium text-accent">
-                      {copy.subtitle}
-                    </p>
-                  </div>
+              <div className="mt-3 max-w-3xl space-y-2.5">
+                <p className="text-pretty text-sm leading-relaxed text-muted">
+                  {copy.summary}
+                </p>
 
-                  <p className="text-sm leading-relaxed text-muted">
-                    {copy.summary}
-                  </p>
+                {copy.highlights && copy.highlights.length > 0 ? (
+                  <ul className="space-y-1.5 pt-0.5 text-sm leading-relaxed text-muted">
+                    {copy.highlights.map((highlight) => (
+                      <li key={highlight} className="flex items-start gap-2">
+                        <span
+                          aria-hidden="true"
+                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                        />
+                        <span>{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
 
-                  {copy.highlights && copy.highlights.length > 0 ? (
-                    <ul className="space-y-1.5 pt-1 text-sm leading-relaxed text-muted">
-                      {copy.highlights.map((highlight) => (
-                        <li key={highlight} className="flex items-start gap-2">
-                          <span
-                            aria-hidden="true"
-                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
-                          />
-                          <span>{highlight}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-
-                  {milestone.tags.length > 0 ? (
-                    <ul className="flex flex-wrap gap-1.5 pt-1">
-                      {milestone.tags.map((tag) => (
-                        <li
-                          key={tag}
-                          translate="no"
-                          className="rounded-md border border-border bg-surface-subtle px-2 py-0.5 font-mono text-xs text-muted"
-                        >
-                          {tag}
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </div>
+                {milestone.tags.length > 0 ? (
+                  <ul className="flex flex-wrap gap-1.5 pt-1">
+                    {milestone.tags.map((tag) => (
+                      <li
+                        key={tag}
+                        translate="no"
+                        className="rounded-md border border-border bg-surface-subtle px-2 py-0.5 font-mono text-xs text-muted"
+                      >
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </div>
             </li>
           );

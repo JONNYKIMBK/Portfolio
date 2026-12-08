@@ -65,7 +65,7 @@ export function CopyEmailButton({
         type="button"
         onClick={handleCopy}
         aria-label={isCopied ? copiedLabel : copyAriaLabel}
-        className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
+        className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-[color,background-color,border-color,scale] duration-200 ease-out motion-safe:active:scale-[0.98] ${
           isCopied
             ? "bg-accent text-accent-foreground"
             : "border border-border-strong bg-surface-elevated text-foreground hover:border-accent hover:text-accent"

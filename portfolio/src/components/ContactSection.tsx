@@ -63,7 +63,7 @@ export function ContactSection({ contact }: ContactSectionProps) {
           />
           <a
             href={`mailto:${email}`}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-2 text-xs font-semibold text-accent-foreground transition-colors hover:bg-accent-hover"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-2 text-xs font-semibold text-accent-foreground transition-[background-color,scale] duration-200 ease-out hover:bg-accent-hover motion-safe:active:scale-[0.98]"
           >
             <span>{contact.sendEmailLabel}</span>
           </a>
@@ -77,11 +77,14 @@ export function ContactSection({ contact }: ContactSectionProps) {
               href={channel.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+              className="group inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-4 py-2.5 text-sm font-medium text-foreground transition-[color,border-color,scale] duration-200 ease-out hover:border-accent hover:text-accent motion-safe:active:scale-[0.98]"
             >
               <SocialIcon id={channel.id} className="h-4 w-4" />
               <span>{channel.label}</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowUpRight
+                className="h-3.5 w-3.5 transition-transform duration-200 ease-out motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
             </a>
           </li>
         ))}
