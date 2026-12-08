@@ -160,7 +160,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
           ],
         },
         idoogroup: {
-          period: "03/2023 – 12/2023",
+          period: "06/2023 – 12/2023",
           title: "Idoogroup (Remoto)",
           subtitle: "Desarrollador Full Stack Junior",
           summary:
@@ -328,7 +328,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
           ],
         },
         idoogroup: {
-          period: "03/2023 – 12/2023",
+          period: "06/2023 – 12/2023",
           title: "Idoogroup (Remote)",
           subtitle: "Junior Full Stack Developer",
           summary:
