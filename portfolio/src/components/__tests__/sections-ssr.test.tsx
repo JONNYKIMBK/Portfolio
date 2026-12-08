@@ -27,6 +27,7 @@ describe("portfolio sections SSR markup", () => {
       expect(html).toContain("<h1");
       expect(html).toContain(PROFILE.name);
       expect(html).toContain(PROFILE.location);
+      expect(html).toContain(dict.hero.availability);
       expect(html).toContain(dict.hero.projectsCta);
       expect(html).toContain(`href="${PROFILE.cvUrl[lang]}"`);
       expect(html).toContain('href="#projects"');
@@ -48,10 +49,15 @@ describe("portfolio sections SSR markup", () => {
       expect(experienceHtml).toContain('id="experience"');
       expect(experienceHtml).toContain(escapeHtmlText(dict.experience.title));
       for (const milestone of PROFILE.milestones) {
-        expect(experienceHtml).toContain(
-          escapeHtmlText(dict.experience.milestones[milestone.id].title)
-        );
+        const milestoneCopy = dict.experience.milestones[milestone.id];
+        expect(experienceHtml).toContain(escapeHtmlText(milestoneCopy.title));
+        for (const highlight of milestoneCopy.highlights ?? []) {
+          expect(experienceHtml).toContain(escapeHtmlText(highlight));
+        }
       }
+      expect(experienceHtml).toContain("120 GB");
+      expect(experienceHtml).toContain("USD 500");
+      expect(experienceHtml).toContain("MongoDB");
 
       expect(stackHtml).toContain('id="stack"');
       for (const group of PROFILE.skillGroups) {
@@ -79,6 +85,8 @@ describe("portfolio sections SSR markup", () => {
       expect(projectsHtml).toContain(dict.projects.previousHeading);
       expect(projectsHtml).toContain('rel="noopener noreferrer"');
       expect(projectsHtml).not.toContain("postimg.cc");
+      expect(projectsHtml).not.toContain("Quiz");
+      expect(projectsHtml).not.toContain("Pokedex");
 
       for (const project of PROJECTS) {
         expect(projectsHtml).toContain(escapeHtmlText(project.title));

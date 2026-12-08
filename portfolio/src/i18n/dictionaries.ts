@@ -11,6 +11,7 @@ export interface MilestoneCopy {
   title: string;
   subtitle: string;
   summary: string;
+  highlights?: readonly string[];
 }
 
 export interface Dictionary {
@@ -38,6 +39,7 @@ export interface Dictionary {
   };
   hero: {
     role: string;
+    availability: string;
     valueProposition: string;
     projectsCta: string;
     cvLabel: string;
@@ -104,9 +106,9 @@ export interface Dictionary {
 export const DICTIONARIES: Record<Lang, Dictionary> = {
   es: {
     meta: {
-      title: "Jonathan Kim | Desarrollador Web Full Stack",
+      title: "Jonathan Kim | Desarrollador Full Stack",
       description:
-        "Portfolio de Jonathan Kim, Desarrollador Web Full Stack especializado en React, Next.js, Node.js, GraphQL y React Native.",
+        "Portfolio de Jonathan Kim, Desarrollador Full Stack con más de 3 años de experiencia en TypeScript, React, Next.js, Node.js, GraphQL, PostgreSQL, AWS y flujos asistidos por IA.",
     },
     skipToContent: "Saltar al contenido principal",
     nav: {
@@ -127,9 +129,10 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       switchToDarkTheme: "Cambiar a tema oscuro",
     },
     hero: {
-      role: "Desarrollador Web Full Stack",
+      role: "Desarrollador Full Stack",
+      availability: "Abierto a propuestas · 100% remoto",
       valueProposition:
-        "Construyo plataformas web y mobile escalables centradas en el usuario con React, Next.js, Node.js, GraphQL y React Native, combinando calidad técnica y visión de producto.",
+        "Resuelvo problemas reales y cuido la experiencia de los usuarios con software estable en producción — desde features web y mobile hasta optimización de costos, bases de datos, despliegues en AWS y flujos asistidos por IA.",
       projectsCta: "Ver proyectos",
       cvLabel: "CV (ES)",
       quickLinksLabel: "Enlaces rápidos",
@@ -138,58 +141,70 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       eyebrow: "Trayectoria",
       title: "Experiencia y Formación",
       intro:
-        "Desarrollo soluciones enfocadas en calidad de código, rendimiento y diseño funcional, integrando formación técnica continua con experiencia previa en negocio y e-commerce.",
+        "Trabajo hace más de 3 años desarrollando y mejorando plataformas en producción con TypeScript, React, Next.js, Node.js, GraphQL y PostgreSQL. Hoy formo parte del equipo de Mejora Continua en Kimche, donde opero con autonomía técnica para evolucionar la plataforma, evitar caídas en despliegues y optimizar costos de infraestructura en AWS, integrando flujos de ingeniería asistida por IA (Claude y agentes de código).",
       kindLabels: {
         experience: "Experiencia",
         education: "Formación",
       },
       milestones: {
-        "edtech-fullstack": {
-          period: "Actualidad",
-          title: "Desarrollador Web Full Stack",
-          subtitle: "Plataformas educativas",
+        kimche: {
+          period: "01/2024 – Actualidad",
+          title: "Kimche — Chile (Remoto)",
+          subtitle: "Software Developer — Mejora Continua",
           summary:
-            "Diseño y desarrollo de funcionalidades escalables centradas en la experiencia de usuario con React, Node.js, GraphQL y React Native, priorizando mantenibilidad, rendimiento y diseño funcional.",
+            "Opero con autonomía técnica en el desarrollo evolutivo de features web y mobile, pruebas automatizadas, bases de datos e infraestructura en AWS, incorporando flujos asistidos por IA (Claude y agentes de código).",
+          highlights: [
+            "Reduje el almacenamiento en Amazon S3 de 120 GB a 4 GB (-96%) optimizando dimensiones y formatos de imágenes para avatares mobile, eliminando más de 200 GB de descargas y ahorrando ~USD 500/mes en AWS.",
+            "Eliminé caídas y cierres de sesión forzados en la app mobile durante despliegues a producción al incorporar manejo de errores transitorios en cliente, reducir el pool de conexiones de 5 a 2 y ampliar el límite de 4.000 a 6.000 sin costo extra de infraestructura.",
+            "Implementé auditoría de mutaciones GraphQL en MongoDB (usuario, operación y timestamp), acelerando el diagnóstico de incidentes reportados por usuarios y dejando trazabilidad permanente sobre cambios críticos.",
+          ],
         },
-        "systems-analysis": {
-          period: "En curso",
-          title: "Análisis de Sistemas",
-          subtitle: "Formación superior",
+        idoogroup: {
+          period: "03/2023 – 12/2023",
+          title: "Idoogroup (Remoto)",
+          subtitle: "Desarrollador Full Stack Junior",
           summary:
-            "Profundización continua en fundamentos de ingeniería de software, modelado de datos y arquitectura de sistemas.",
+            "Primera experiencia profesional en desarrollo full stack participando en equipos por proyecto en el desarrollo, testing y despliegue de aplicaciones web para clientes.",
         },
         "henry-bootcamp": {
-          period: "+800 horas",
-          title: "Bootcamp Full Stack",
-          subtitle: "Formación intensiva en programación",
+          period: "08/2022 – 02/2023",
+          title: "Henry Bootcamp",
+          subtitle: "Desarrollo Web Full Stack (+800 hs)",
           summary:
-            "Entrenamiento práctico intensivo construyendo aplicaciones web de extremo a extremo con JavaScript, React, Redux, Node.js, Express y PostgreSQL.",
+            "Formación intensiva orientada a proyectos full stack de extremo a extremo con JavaScript, TypeScript, React, Node.js y PostgreSQL.",
         },
-        "ecommerce-economics": {
-          period: "Trayectoria previa",
-          title: "E-commerce y Ciencias Económicas",
-          subtitle: "Negocio y producto",
+        ipesmi: {
+          period: "2021 – 2023",
+          title: "IPESMI (Posadas, Misiones)",
+          subtitle: "Técnico Superior en Análisis de Sistemas (Inconcluso)",
           summary:
-            "Experiencia previa en comercio electrónico y formación en Ciencias Económicas que aportan una visión integral de negocio, producto, equipo y usuarios.",
+            "Formación en fundamentos de sistemas, programación y bases de datos.",
+        },
+        "electro-misiones": {
+          period: "10/2020 – 02/2023",
+          title: "Electro Misiones S.A",
+          subtitle: "Especialista en Catálogo E-commerce",
+          summary:
+            "Experiencia previa gestionando un catálogo de más de 20.000 productos y operación digital antes de pasar a desarrollo de software.",
         },
       },
       softSkillsTitle: "Fortalezas de trabajo",
       softSkills: [
-        "Gestión del tiempo",
+        "Autonomía técnica",
         "Trabajo en equipo",
-        "Adaptabilidad al cambio",
+        "Mejora continua y estabilidad",
       ],
     },
     stack: {
       eyebrow: "Tecnologías",
       title: "Stack técnico",
       intro:
-        "Herramientas y lenguajes que utilizo en producción y proyectos personales.",
+        "Stack principal y complementario que utilizo en producción y proyectos personales, junto con flujos de ingeniería asistida por IA (Claude y agentes de código).",
       categories: {
-        frontend: "Frontend",
-        backend: "Backend",
-        mobile: "Mobile",
-        dataTesting: "Datos & Testing",
+        frontendMobile: "Frontend & Mobile",
+        backend: "Backend & APIs",
+        dataTesting: "Datos & Calidad",
+        cloudAi: "Cloud, DevOps & IA",
       },
     },
     projects: {
@@ -204,7 +219,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       items: {
         "dollar-blue": {
           description:
-            "Monitor en tiempo real de las cotizaciones del dólar en Argentina (Oficial, Blue, Cripto con comparador de exchanges, MEP, CCL y Tarjeta), creado en 05/2023 y renovado en 12/2026 con Next.js 16, React 19 y PPR. Integra múltiples fuentes en tiempo real, calculadora bidireccional, gráficos históricos con Recharts, tarjetas OG dinámicas compartibles y CI con Vitest y Playwright.",
+            "Monitor en tiempo real de las cotizaciones del dólar en Argentina (Oficial, Blue, Cripto con comparador de exchanges, MEP, CCL y Tarjeta), creado en 05/2023 y modernizado en 12/2026 con Next.js 16, React 19 y PPR. Integra múltiples fuentes en vivo, calculadora bidireccional, gráficos históricos con Recharts, Material UI, observabilidad con OpenTelemetry, tarjetas OG dinámicas y CI con Vitest y Playwright.",
           imageAlt:
             "Captura de pantalla de Dollar-blue mostrando el conversor de divisas, tarjetas de cotización Oficial, Blue, Cripto, MEP, CCL y Tarjeta con sparklines, y comparador de exchanges cripto.",
         },
@@ -214,23 +229,11 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
           imageAlt:
             "Captura de pantalla de la aplicación Rick & Morty mostrando el buscador y la grilla de tarjetas de personajes.",
         },
-        quiz: {
-          description:
-            "Juego de preguntas con respuesta múltiple alimentado por la API de Open Trivia Database. Obtiene 30 preguntas aleatorias de distintas temáticas y dificultades, suma un punto por respuesta correcta y reinicia con un nuevo set al perder.",
-          imageAlt:
-            "Captura de pantalla del juego de trivia Quiz con una pregunta de opción múltiple y el contador de puntaje.",
-        },
         "devs-learning": {
           description:
-            "Plataforma de e-learning donde los usuarios pueden explorar cursos, filtrar y buscar contenido, agregar cursos al carrito y completar la compra con autenticación por formulario o Google (Firebase) y pagos mediante MercadoPago. Incluye panel de administración para gestionar cursos, usuarios y ventas.",
+            "Plataforma de e-learning donde los usuarios pueden explorar cursos, filtrar y buscar contenido, agregar cursos al carrito y completar la compra con autenticación por formulario o Google y pagos mediante MercadoPago. Incluye panel de administración para gestionar cursos, usuarios y ventas.",
           imageAlt:
             "Captura de pantalla de la plataforma de cursos Devs Learning mostrando el catálogo y navegación principal.",
-        },
-        pokedex: {
-          description:
-            "Proyecto individual del bootcamp de Henry que combina Pokémon de una API externa con registros creados en una base de datos propia en PostgreSQL con Sequelize, backend en Node.js y Express, y frontend en React con Redux.",
-          imageAlt:
-            "Captura de pantalla de la aplicación Pokedex mostrando el listado y filtros de Pokémon.",
         },
       },
     },
@@ -238,7 +241,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       eyebrow: "Contacto",
       title: "Hablemos",
       description:
-        "Si querés conversar sobre un proyecto, rol o colaboración, podés copiar mi correo o escribirme por cualquiera de estos canales.",
+        "Actualmente trabajo en Kimche y estoy abierto a propuestas 100% remoto. Si querés conversar sobre un proyecto, rol o colaboración, podés copiar mi correo o escribirme por WhatsApp o LinkedIn.",
       emailLabel: "Correo directo",
       copyEmailLabel: "Copiar email",
       copyEmailAriaLabel: "Copiar dirección de email al portapapeles",
@@ -271,9 +274,9 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
   },
   en: {
     meta: {
-      title: "Jonathan Kim | Full Stack Web Developer",
+      title: "Jonathan Kim | Full Stack Software Engineer",
       description:
-        "Portfolio of Jonathan Kim, Full Stack Web Developer focused on React, Next.js, Node.js, GraphQL, and React Native.",
+        "Portfolio of Jonathan Kim, Full Stack Software Engineer with 3+ years of experience in TypeScript, React, Next.js, Node.js, GraphQL, PostgreSQL, AWS, and AI-assisted workflows.",
     },
     skipToContent: "Skip to main content",
     nav: {
@@ -294,9 +297,10 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       switchToDarkTheme: "Switch to dark theme",
     },
     hero: {
-      role: "Full Stack Web Developer",
+      role: "Full Stack Software Engineer",
+      availability: "Open to opportunities · 100% remote",
       valueProposition:
-        "I build scalable, user-centered web and mobile platforms with React, Next.js, Node.js, GraphQL, and React Native, combining engineering quality with product thinking.",
+        "Solving real problems and protecting user experience with reliable production software — from web and mobile features to cost and database optimization, AWS deployments, and AI-assisted workflows.",
       projectsCta: "View projects",
       cvLabel: "Resume (EN)",
       quickLinksLabel: "Quick links",
@@ -305,58 +309,70 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       eyebrow: "Background",
       title: "Experience & Education",
       intro:
-        "I build software focused on code quality, performance, and functional design, pairing ongoing technical studies with prior business and e-commerce experience.",
+        "I have 3+ years of experience building and improving production platforms with TypeScript, React, Next.js, Node.js, GraphQL, and PostgreSQL. Today I work on the Continuous Improvement team at Kimche, operating with technical autonomy to ship features, prevent deployment outages, and reduce AWS infrastructure costs while integrating AI-assisted engineering workflows (Claude and coding agents).",
       kindLabels: {
         experience: "Experience",
         education: "Education",
       },
       milestones: {
-        "edtech-fullstack": {
-          period: "Present",
-          title: "Full Stack Web Developer",
-          subtitle: "Educational platforms",
+        kimche: {
+          period: "01/2024 – Present",
+          title: "Kimche — Chile (Remote)",
+          subtitle: "Software Developer — Continuous Improvement",
           summary:
-            "Designing and shipping scalable, user-centered web and mobile features with React, Node.js, GraphQL, and React Native, emphasizing maintainability, performance, and functional design.",
+            "Operate with technical autonomy across web and mobile features, automated testing, databases, and AWS infrastructure, integrating AI-assisted engineering workflows (Claude and coding agents).",
+          highlights: [
+            "Cut Amazon S3 storage from 120 GB to 4 GB (-96%) by optimizing image dimensions and formats for mobile avatars, eliminating 200+ GB of unnecessary downloads and saving ~USD 500/month in AWS costs.",
+            "Eliminated production deployment outages and forced mobile logouts by adding client-side transient error handling, lowering default connection pools from 5 to 2, and raising the max connection limit from 4,000 to 6,000 at zero extra infrastructure cost.",
+            "Built MongoDB audit logging across all GraphQL mutations (user, operation, and timestamp), accelerating root-cause debugging of user-reported issues and providing permanent traceability for critical records.",
+          ],
         },
-        "systems-analysis": {
-          period: "In progress",
-          title: "Systems Analysis",
-          subtitle: "Higher education",
+        idoogroup: {
+          period: "03/2023 – 12/2023",
+          title: "Idoogroup (Remote)",
+          subtitle: "Junior Full Stack Developer",
           summary:
-            "Continuously strengthening software engineering fundamentals, data modeling, and systems architecture.",
+            "First professional full stack role collaborating in project-based teams on the development, testing, and deployment of client web applications.",
         },
         "henry-bootcamp": {
-          period: "800+ hours",
-          title: "Full Stack Bootcamp",
-          subtitle: "Intensive programming training",
+          period: "08/2022 – 02/2023",
+          title: "Henry Bootcamp",
+          subtitle: "Full Stack Web Development (+800 hrs)",
           summary:
-            "Hands-on intensive training building end-to-end web applications with JavaScript, React, Redux, Node.js, Express, and PostgreSQL.",
+            "Intensive project-based training building end-to-end full stack applications with JavaScript, TypeScript, React, Node.js, and PostgreSQL.",
         },
-        "ecommerce-economics": {
-          period: "Prior background",
-          title: "E-commerce & Economics",
-          subtitle: "Business & product",
+        ipesmi: {
+          period: "2021 – 2023",
+          title: "IPESMI (Posadas, Misiones)",
+          subtitle: "Systems Analysis (Incomplete)",
           summary:
-            "Prior e-commerce experience and Economics background providing a holistic business perspective focused on product, teamwork, and users.",
+            "Foundational coursework in software systems, programming, and databases.",
+        },
+        "electro-misiones": {
+          period: "10/2020 – 02/2023",
+          title: "Electro Misiones S.A",
+          subtitle: "E-commerce Product Catalog Specialist",
+          summary:
+            "Prior non-dev experience managing a 20,000+ product catalog and digital operations before transitioning into software engineering.",
         },
       },
       softSkillsTitle: "Working strengths",
       softSkills: [
-        "Time management",
+        "Technical autonomy",
         "Teamwork",
-        "Adaptability to change",
+        "Continuous improvement & reliability",
       ],
     },
     stack: {
       eyebrow: "Technologies",
       title: "Technical Stack",
       intro:
-        "Core languages and tools I use in production and personal projects.",
+        "Core and supporting technologies I use in production and personal projects, alongside AI-assisted engineering workflows (Claude and coding agents).",
       categories: {
-        frontend: "Frontend",
-        backend: "Backend",
-        mobile: "Mobile",
-        dataTesting: "Data & Testing",
+        frontendMobile: "Frontend & Mobile",
+        backend: "Backend & APIs",
+        dataTesting: "Data & Quality",
+        cloudAi: "Cloud, DevOps & AI",
       },
     },
     projects: {
@@ -371,7 +387,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       items: {
         "dollar-blue": {
           description:
-            "Real-time tracker for Argentine dollar exchange rates (Official, Blue, Crypto with exchange comparator, MEP, CCL, and Card), originally built in 05/2023 and modernized in 12/2026 with Next.js 16, React 19, and PPR. Aggregates multiple live sources with a two-way converter, Recharts historical charts, shareable dynamic OG cards, and CI backed by Vitest and Playwright.",
+            "Real-time tracker for Argentine dollar exchange rates (Official, Blue, Crypto with exchange comparator, MEP, CCL, and Card), originally built in 05/2023 and modernized in 12/2026 with Next.js 16, React 19, and PPR. Aggregates multiple live sources with a two-way converter, Recharts historical charts, Material UI, OpenTelemetry observability, shareable dynamic OG cards, and CI backed by Vitest and Playwright.",
           imageAlt:
             "Screenshot of Dollar-blue showing the currency converter, Official, Blue, Crypto, MEP, CCL, and Card rate cards with sparklines, and crypto exchange comparator.",
         },
@@ -381,23 +397,11 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
           imageAlt:
             "Screenshot of the Rick & Morty web app showing the character search bar and character cards grid.",
         },
-        quiz: {
-          description:
-            "Multiple-choice trivia game powered by the Open Trivia Database API. Fetches 30 random questions across topics and difficulties, awards a point per correct answer, and resets with a fresh set on a wrong answer.",
-          imageAlt:
-            "Screenshot of the Quiz trivia game displaying a multiple-choice question and score counter.",
-        },
         "devs-learning": {
           description:
-            "E-learning platform where visitors browse, search, and filter courses, add them to a cart, and check out using email or Google (Firebase) authentication and MercadoPago payments. Includes an admin dashboard to manage courses, users, and sales.",
+            "E-learning platform where visitors browse, search, and filter courses, add them to a cart, and check out using email or Google authentication and MercadoPago payments. Includes an admin dashboard to manage courses, users, and sales.",
           imageAlt:
             "Screenshot of the Devs Learning e-learning platform showing the course catalog and main navigation.",
-        },
-        pokedex: {
-          description:
-            "Individual project for Henry's bootcamp combining Pokémon from an external API with custom records stored in PostgreSQL via Sequelize, a Node.js and Express backend, and a React + Redux frontend.",
-          imageAlt:
-            "Screenshot of the Pokedex web application showing the Pokémon catalog and filters.",
         },
       },
     },
@@ -405,7 +409,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       eyebrow: "Contact",
       title: "Get in Touch",
       description:
-        "If you'd like to discuss a project, role, or collaboration, you can copy my email or reach out through any of these channels.",
+        "Currently working at Kimche and open to 100% remote opportunities. If you'd like to discuss a project, role, or collaboration, you can copy my email or reach out via WhatsApp or LinkedIn.",
       emailLabel: "Direct email",
       copyEmailLabel: "Copy email",
       copyEmailAriaLabel: "Copy email address to clipboard",

@@ -1,4 +1,4 @@
-import { Database, Layers, Server, Smartphone } from "lucide-react";
+import { Cloud, Database, Layers, Server } from "lucide-react";
 import { PROFILE, type SkillCategoryId } from "@/data/profile";
 import type { Dictionary } from "@/i18n/dictionaries";
 
@@ -8,14 +8,14 @@ interface StackSectionProps {
 
 function CategoryIcon({ category }: { category: SkillCategoryId }) {
   switch (category) {
-    case "frontend":
+    case "frontendMobile":
       return <Layers className="h-4 w-4 text-accent" aria-hidden="true" />;
     case "backend":
       return <Server className="h-4 w-4 text-accent" aria-hidden="true" />;
-    case "mobile":
-      return <Smartphone className="h-4 w-4 text-accent" aria-hidden="true" />;
     case "dataTesting":
       return <Database className="h-4 w-4 text-accent" aria-hidden="true" />;
+    case "cloudAi":
+      return <Cloud className="h-4 w-4 text-accent" aria-hidden="true" />;
   }
 }
 

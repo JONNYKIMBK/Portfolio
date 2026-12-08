@@ -1,4 +1,4 @@
-import { existsSync, statSync } from "node:fs";
+import { existsSync, readdirSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -17,6 +17,19 @@ import {
   PROJECTS,
 } from "@/data/projects";
 import { SUPPORTED_LANGS } from "@/lib/preferences";
+
+const RETIRED_TECHNOLOGIES = [
+  "PHP",
+  "Laravel",
+  "Vue",
+  "Nuxt",
+  "Vuetify",
+  "PrestaShop",
+  "Redux",
+  "Redux Toolkit",
+  "AWS Amplify",
+  "Firebase",
+] as const;
 
 function isHttpsUrl(url: string): boolean {
   try {
@@ -38,10 +51,17 @@ function assertLocalImageExists(imageUrl: string): void {
 
 describe("profile data", () => {
   it("contains valid identity, local avatar asset, CV links per language, skills, and contact channels", () => {
-    expect(PROFILE.name.trim().length).toBeGreaterThan(0);
-    expect(PROFILE.location.trim().length).toBeGreaterThan(0);
+    expect(PROFILE.name).toBe("Jonathan Kim");
+    expect(PROFILE.location).toBe("Posadas, Misiones, Argentina");
+    expect(PROFILE.currentCompany).toBe("Kimche");
     assertLocalImageExists(PROFILE.avatarUrl);
     expect(getContactEmail()).toBe("jonnykimbk@gmail.com");
+    expect(PROFILE.cvUrl.es).toBe(
+      "https://drive.google.com/file/d/1yQyp-fHjKJSGt6QrYtERDz6HOYCBu5oa/view"
+    );
+    expect(PROFILE.cvUrl.en).toBe(
+      "https://drive.google.com/file/d/1xcha0U4QZyzAgTMpXHeB8jlUM0KZVk2j/view"
+    );
 
     for (const lang of SUPPORTED_LANGS) {
       expect(isHttpsUrl(PROFILE.cvUrl[lang])).toBe(true);
@@ -76,6 +96,10 @@ describe("profile data", () => {
     for (const group of PROFILE.skillGroups) {
       expect(group.skills.length).toBeGreaterThan(0);
     }
+
+    for (const retired of RETIRED_TECHNOLOGIES) {
+      expect(PROFILE.technicalSkills).not.toContain(retired);
+    }
   });
 
   it("exposes structured milestones and hero quick links in deterministic order", () => {
@@ -83,6 +107,9 @@ describe("profile data", () => {
 
     for (const milestone of PROFILE.milestones) {
       expect(["experience", "education"]).toContain(milestone.kind);
+      for (const retired of RETIRED_TECHNOLOGIES) {
+        expect(milestone.tags).not.toContain(retired);
+      }
     }
 
     expect(getHeroContacts().map((channel) => channel.id)).toEqual([
@@ -92,8 +119,8 @@ describe("profile data", () => {
 });
 
 describe("projects data", () => {
-  it("preserves all 5 projects with dollar-blue as the single featured project", () => {
-    expect(PROJECTS).toHaveLength(5);
+  it("curates 3 projects with dollar-blue as the single featured project", () => {
+    expect(PROJECTS).toHaveLength(3);
 
     const slugs = PROJECTS.map((project) => project.slug);
     expect(new Set(slugs).size).toBe(PROJECTS.length);
@@ -106,20 +133,21 @@ describe("projects data", () => {
     expect(getFeaturedProject().updatedAt).toBe("12/2026");
 
     const previous = getPreviousProjects();
-    expect(previous).toHaveLength(4);
+    expect(previous).toHaveLength(2);
     expect(previous.map((project) => project.slug)).toEqual([
       "rick-and-morty",
-      "quiz",
       "devs-learning",
-      "pokedex",
     ]);
   });
 
-  it("ensures every project has valid metadata, non-empty stack, HTTPS links, and local image assets", () => {
+  it("ensures every project has valid metadata, non-empty stack without retired tech, HTTPS links, and local image assets", () => {
     for (const project of PROJECTS) {
       expect(project.title.trim().length).toBeGreaterThan(0);
       expect(project.period.trim().length).toBeGreaterThan(0);
       expect(project.stack.length).toBeGreaterThan(0);
+      for (const retired of RETIRED_TECHNOLOGIES) {
+        expect(project.stack).not.toContain(retired);
+      }
       expect(isHttpsUrl(project.deployUrl)).toBe(true);
       expect(isHttpsUrl(project.repoUrl)).toBe(true);
       assertLocalImageExists(project.imageUrl);
@@ -127,5 +155,20 @@ describe("projects data", () => {
       expect(project.imageHeight).toBeGreaterThan(0);
       expect(getProjectBySlug(project.slug)).toEqual(project);
     }
+  });
+
+  it("keeps public/images free of orphan assets", () => {
+    const referencedAssets = [
+      PROFILE.avatarUrl,
+      ...PROJECTS.map((project) => project.imageUrl),
+    ]
+      .map((url) => url.replace(/^\/images\//, ""))
+      .sort();
+
+    const actualAssets = readdirSync(
+      resolve(process.cwd(), "public/images")
+    ).sort();
+
+    expect(actualAssets).toEqual(referencedAssets);
   });
 });

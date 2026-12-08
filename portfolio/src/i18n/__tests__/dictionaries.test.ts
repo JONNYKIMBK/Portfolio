@@ -61,6 +61,50 @@ describe("i18n dictionaries", () => {
     expect(DICTIONARIES.es.experience.softSkills.length).toBe(
       DICTIONARIES.en.experience.softSkills.length
     );
+
+    for (const id of MILESTONE_IDS) {
+      expect(DICTIONARIES.es.experience.milestones[id].highlights?.length).toBe(
+        DICTIONARIES.en.experience.milestones[id].highlights?.length
+      );
+    }
+  });
+
+  it("aligns professional role, IPESMI status, and Kimche highlights without retired items", () => {
+    expect(DICTIONARIES.es.hero.role).toBe("Desarrollador Full Stack");
+    expect(DICTIONARIES.en.hero.role).toBe("Full Stack Software Engineer");
+    expect(DICTIONARIES.es.experience.milestones.kimche.highlights).toHaveLength(
+      3
+    );
+    expect(DICTIONARIES.en.experience.milestones.kimche.highlights).toHaveLength(
+      3
+    );
+    expect(DICTIONARIES.es.experience.milestones.ipesmi.subtitle).toContain(
+      "Inconcluso"
+    );
+    expect(DICTIONARIES.en.experience.milestones.ipesmi.subtitle).toContain(
+      "Incomplete"
+    );
+
+    const forbiddenPatterns = [
+      /\bsenior\b/i,
+      /\bssr\b/i,
+      /contador p[uú]blico/i,
+      /\bunam\b/i,
+      /portugu[eé]s/i,
+      /en curso/i,
+      /in progress/i,
+      /\bquiz\b/i,
+      /\bpokedex\b/i,
+      /\bredux\b/i,
+      /\bfirebase\b/i,
+    ];
+
+    for (const lang of SUPPORTED_LANGS) {
+      const joined = collectLeafStrings(DICTIONARIES[lang]).join("\n");
+      for (const pattern of forbiddenPatterns) {
+        expect(joined).not.toMatch(pattern);
+      }
+    }
   });
 
   it("covers every milestone and stack category in both locales without orphan entries", () => {
