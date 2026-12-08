@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { cookies } from "next/headers";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import {
   readPreferencesFromCookies,
   THEME_SURFACE_COLORS,
@@ -50,6 +51,7 @@ export default async function RootLayout({
       <body className="min-h-screen antialiased selection:bg-accent/25 selection:text-foreground">
         {children}
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
