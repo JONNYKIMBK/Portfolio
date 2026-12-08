@@ -45,10 +45,13 @@ export function Footer({ profileName, footer }: FooterProps) {
 
           <a
             href="#top"
-            className="inline-flex items-center gap-1.5 font-medium text-muted transition-colors hover:text-foreground"
+            className="group inline-flex items-center gap-1.5 font-medium text-muted transition-colors duration-200 hover:text-foreground"
           >
             <span>{footer.backToTop}</span>
-            <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowUp
+              className="h-3.5 w-3.5 transition-transform duration-200 ease-out motion-safe:group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
           </a>
         </div>
       </div>

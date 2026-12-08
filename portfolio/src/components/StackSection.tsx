@@ -41,7 +41,7 @@ export function StackSection({ stack }: StackSectionProps) {
         {PROFILE.skillGroups.map((group) => (
           <div
             key={group.id}
-            className="rounded-xl border border-border bg-surface-elevated p-5 transition-colors hover:border-border-strong"
+            className="rounded-xl border border-border bg-surface-elevated p-5 transition-[border-color,box-shadow] duration-200 ease-out hover:border-border-strong hover:shadow-sm"
           >
             <div className="mb-4 flex items-center justify-between gap-2">
               <h3 className="flex items-center gap-2 text-sm font-semibold tracking-tight text-foreground">

@@ -56,21 +56,27 @@ export function HeroSection({ lang, hero }: HeroSectionProps) {
       <div className="mt-8 flex flex-wrap items-center gap-3">
         <a
           href="#projects"
-          className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-hover"
+          className="group inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-accent-foreground transition-[background-color,scale] duration-200 ease-out hover:bg-accent-hover motion-safe:active:scale-[0.98]"
         >
           <span>{hero.projectsCta}</span>
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <ArrowRight
+            className="h-4 w-4 transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
         </a>
 
         <a
           href={PROFILE.cvUrl[lang]}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-lg border border-border-strong bg-surface-elevated px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+          className="group inline-flex items-center gap-2 rounded-lg border border-border-strong bg-surface-elevated px-4 py-2.5 text-sm font-medium text-foreground transition-[color,border-color,scale] duration-200 ease-out hover:border-accent hover:text-accent motion-safe:active:scale-[0.98]"
         >
           <FileText className="h-4 w-4" aria-hidden="true" />
           <span>{hero.cvLabel}</span>
-          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          <ArrowUpRight
+            className="h-4 w-4 transition-transform duration-200 ease-out motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
         </a>
       </div>
 
@@ -84,12 +90,15 @@ export function HeroSection({ lang, hero }: HeroSectionProps) {
               href={channel.href}
               target={channel.external ? "_blank" : undefined}
               rel={channel.external ? "noopener noreferrer" : undefined}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-foreground"
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors duration-200 hover:text-foreground"
             >
               <SocialIcon id={channel.id} className="h-4 w-4" />
               <span>{channel.label}</span>
               {channel.external ? (
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 transition-transform duration-200 ease-out motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
               ) : null}
             </a>
           </li>

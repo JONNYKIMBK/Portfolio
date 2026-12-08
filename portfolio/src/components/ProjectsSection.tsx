@@ -35,7 +35,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
           {projects.featuredHeading}
         </h3>
 
-        <article className="group overflow-hidden rounded-2xl border border-accent/40 bg-surface-elevated transition-colors hover:border-accent/70">
+        <article className="group overflow-hidden rounded-2xl border border-accent/40 bg-surface-elevated transition-[border-color,box-shadow,translate] duration-200 ease-out hover:border-accent/70 hover:shadow-md motion-safe:hover:-translate-y-0.5">
           <div className="grid lg:grid-cols-12 lg:items-stretch">
             <div className="flex items-center justify-center border-b border-border/80 bg-surface-subtle/60 p-3 sm:p-4 lg:col-span-6 lg:border-b-0 lg:border-r lg:p-5">
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
@@ -45,7 +45,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                   width={featuredProject.imageWidth}
                   height={featuredProject.imageHeight}
                   sizes="(max-width: 1023px) calc(100vw - 3.5rem), 480px"
-                  className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                  className="h-full w-full object-cover object-top transition-transform duration-300 ease-out motion-safe:group-hover:scale-[1.02]"
                 />
               </div>
             </div>
@@ -95,20 +95,26 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${projects.deployLabel}: ${featuredProject.title}`}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 font-semibold text-accent-foreground transition-colors hover:bg-accent-hover"
+                  className="group/link inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 font-semibold text-accent-foreground transition-[background-color,scale] duration-200 ease-out hover:bg-accent-hover motion-safe:active:scale-[0.98]"
                 >
                   <span>{projects.deployLabel}</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowUpRight
+                    className="h-4 w-4 transition-transform duration-200 ease-out motion-safe:group-hover/link:-translate-y-0.5 motion-safe:group-hover/link:translate-x-0.5"
+                    aria-hidden="true"
+                  />
                 </a>
                 <a
                   href={featuredProject.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${projects.repoLabel}: ${featuredProject.title}`}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-4 py-2 font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+                  className="group/link inline-flex items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-4 py-2 font-medium text-foreground transition-[color,border-color,scale] duration-200 ease-out hover:border-accent hover:text-accent motion-safe:active:scale-[0.98]"
                 >
                   <span>{projects.repoLabel}</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowUpRight
+                    className="h-4 w-4 transition-transform duration-200 ease-out motion-safe:group-hover/link:-translate-y-0.5 motion-safe:group-hover/link:translate-x-0.5"
+                    aria-hidden="true"
+                  />
                 </a>
               </div>
             </div>
@@ -128,7 +134,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
             return (
               <article
                 key={project.slug}
-                className="group flex flex-col overflow-hidden rounded-xl border border-border bg-surface-elevated transition-colors hover:border-border-strong"
+                className="group flex flex-col overflow-hidden rounded-xl border border-border bg-surface-elevated transition-[border-color,box-shadow,translate] duration-200 ease-out hover:border-border-strong hover:shadow-sm motion-safe:hover:-translate-y-0.5"
               >
                 <div className="relative aspect-video w-full overflow-hidden border-b border-border bg-surface-subtle">
                   <Image
@@ -137,7 +143,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                     width={project.imageWidth}
                     height={project.imageHeight}
                     sizes="(max-width: 639px) calc(100vw - 2rem), 480px"
-                    className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                    className="h-full w-full object-cover object-top transition-transform duration-300 ease-out motion-safe:group-hover:scale-[1.02]"
                   />
                 </div>
 
@@ -178,20 +184,26 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${projects.deployLabel}: ${project.title}`}
-                      className="inline-flex items-center gap-1 text-accent transition-colors hover:text-accent-hover hover:underline"
+                      className="group/link inline-flex items-center gap-1 text-accent transition-colors duration-200 hover:text-accent-hover hover:underline"
                     >
                       <span>{projects.deployLabel}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      <ArrowUpRight
+                        className="h-3.5 w-3.5 transition-transform duration-200 ease-out motion-safe:group-hover/link:-translate-y-0.5 motion-safe:group-hover/link:translate-x-0.5"
+                        aria-hidden="true"
+                      />
                     </a>
                     <a
                       href={project.repoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${projects.repoLabel}: ${project.title}`}
-                      className="inline-flex items-center gap-1 text-foreground transition-colors hover:text-accent hover:underline"
+                      className="group/link inline-flex items-center gap-1 text-foreground transition-colors duration-200 hover:text-accent hover:underline"
                     >
                       <span>{projects.repoLabel}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      <ArrowUpRight
+                        className="h-3.5 w-3.5 transition-transform duration-200 ease-out motion-safe:group-hover/link:-translate-y-0.5 motion-safe:group-hover/link:translate-x-0.5"
+                        aria-hidden="true"
+                      />
                     </a>
                   </div>
                 </div>
