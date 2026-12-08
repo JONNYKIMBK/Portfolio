@@ -64,7 +64,7 @@ export function Navbar({
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
         <a
           href="#top"
-          aria-label={nav.homeAriaLabel}
+          title={nav.homeAriaLabel}
           className="inline-flex min-w-0 items-center gap-2.5 text-sm font-semibold tracking-tight text-foreground transition-colors hover:text-accent"
         >
           <span

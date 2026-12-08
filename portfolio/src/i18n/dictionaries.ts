@@ -123,8 +123,8 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     },
     controls: {
       languageGroupLabel: "Seleccionar idioma",
-      switchToSpanish: "Cambiar idioma a español",
-      switchToEnglish: "Cambiar idioma a inglés",
+      switchToSpanish: "ES — Cambiar idioma a español",
+      switchToEnglish: "EN — Cambiar idioma a inglés",
       switchToLightTheme: "Cambiar a tema claro",
       switchToDarkTheme: "Cambiar a tema oscuro",
     },
@@ -244,7 +244,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
         "Actualmente trabajo en Kimche y estoy abierto a propuestas 100% remoto. Si querés conversar sobre un proyecto, rol o colaboración, podés copiar mi correo o escribirme por WhatsApp o LinkedIn.",
       emailLabel: "Correo directo",
       copyEmailLabel: "Copiar email",
-      copyEmailAriaLabel: "Copiar dirección de email al portapapeles",
+      copyEmailAriaLabel: "Copiar email al portapapeles",
       emailCopiedLabel: "Copiado",
       emailCopiedAnnouncement: "Dirección de email copiada al portapapeles.",
       emailCopyErrorAnnouncement:
@@ -291,8 +291,8 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     },
     controls: {
       languageGroupLabel: "Select language",
-      switchToSpanish: "Switch language to Spanish",
-      switchToEnglish: "Switch language to English",
+      switchToSpanish: "ES — Switch language to Spanish",
+      switchToEnglish: "EN — Switch language to English",
       switchToLightTheme: "Switch to light theme",
       switchToDarkTheme: "Switch to dark theme",
     },
